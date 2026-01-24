@@ -4,9 +4,7 @@
 
 using namespace vsite::oop::v8;
 
-
-int main()
-{
+int main() {
 	while (true) {
 		try {
 			int a = input_num(std::cin);
@@ -16,11 +14,9 @@ int main()
 			double r = calc(a, op, b);
 			std::cout << a << op << b << "=" << r << std::endl;
 		}
-		catch (const std::exception& e) {
-			std::cout << e.what() << std::endl;
-
-			std::cin.clear();
-			std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+		catch (const app_exception& e) {
+			std::cout << e.message() << std::endl;
+			break;
 		}
 	}
 }

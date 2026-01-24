@@ -3,27 +3,15 @@
 namespace vsite::oop::v8
 {
 	int input_num(std::istream& in) {
-		if (!in)
+		int x;
+		if (!(in >> x))
 			throw not_number();
-
-		double x;
-		in >> x;
-
-		if (!in)
-			throw not_number();
-
-		return static_cast<int>(x);
+		return x;
 	}
 
 	char input_op(std::istream& in) {
-	
-		if (!in)
-			throw not_operator();
-
 		char c;
-		in >> c;
-
-		if (!in)
+		if (!(in >> c))
 			throw not_operator();
 
 		if (c == '+' || c == '-' || c == '*' || c == '/')
@@ -44,4 +32,5 @@ namespace vsite::oop::v8
 		}
 		throw not_operator();
 	}
+
 }
